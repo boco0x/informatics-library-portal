@@ -20,8 +20,5 @@ Sebuah platform web *open-source* yang dibuat untuk mahasiswa Informatika agar d
 ## Open-Source Contribution
 This portal is built to grow with the community. If you have improvements, cleaner code, or new academic resources to add, feel free to fork the repository, make your changes, and open a pull request.
 -
-## Isi Utama Portal
-- **Buku Dosen:** Wadah utama untuk menampilkan buku-buku yang ditulis oleh para dosen fakultas.
-- **Presentasi Terbaik:** Kumpulan presentasi mahasiswa paling menonjol dari berbagai semester sebelumnya.
-- **Proyek Pilihan:** Proyek mahasiswa terpilih yang dinilai bermanfaat bagi angkatan berikutnya—termasuk dokumentasi foto langsung dari pameran di kampus.
-- **Proyek Tahun Akhir:** Bagian khusus untuk proyek individu tahun akhir, dengan tujuan mengarsipkan karya semester 7 dan 8 agar mahasiswa bisa mendapatkan inspirasi saat mencapai tingkat tersebut dan mengunggah proyek mereka sendiri setelah selesai demi angkatan selanjutnya.
+## Kontribusi Open-Source
+Portal ini dirancang untuk terus berkembang bersama komunitas. Jika kamu punya ide pengembangan, kode yang lebih rapi, atau sumber belajar baru untuk ditambahkan, silakan *fork* repositori ini, lakukan perubahan, dan ajukan *pull request*.
