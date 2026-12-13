@@ -267,6 +267,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const togglePassword = document.getElementById("togglePassword");
         const message = document.getElementById("message");
 
+        if (message) {
+            message.style.fontSize = "1rem";
+            message.style.lineHeight = "1.5";
+        }
+
         if (togglePassword && passwordField) {
             togglePassword.addEventListener("click", () => {
                 const show = passwordField.type === "password";
@@ -297,7 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!matchedUser) {
                 if (message) {
                     message.innerHTML =
-                        'Akun belum terdaftar. Silakan <a href="pages/register.html">daftar (Register)</a> terlebih dahulu.';
+                        'Belum punya akun? <a href="pages/register.html" style="font-weight:700;text-decoration:underline;">Daftar di sini</a>';
                 }
                 return;
             }
