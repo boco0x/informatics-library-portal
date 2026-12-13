@@ -1,1 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#006b49">
+  <title>Daftar Akun | REINSA Repository Informatika SAIZU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="reinsa-login-page">
+  <main class="page-shell">
+    <section class="content">
+      <header class="brand-banner">
+        <div class="brand-logo-wrap">
+          <img class="brand-logo" src="../assets/reinsa-3d-logo.png" alt="Logo 3D REINSA">
+        </div>
+        <div class="brand-divider"></div>
+        <div class="brand-copy">
+          <h1>REIN<span>SA</span></h1>
+          <p>Repository Informatika SAIZU</p>
+          <p>UIN SAIZU Purwokerto</p>
+        </div>
+      </header>
 
+      <section class="auth-card" aria-label="Form pendaftaran">
+        <h2>Buat Akun Baru</h2>
+        <form id="registerForm" novalidate>
+          <div class="form-heading">
+            <label for="regFullName">Nama Lengkap</label>
+          </div>
+          <div class="input-wrap">
+            <input id="regFullName" name="fullName" type="text" placeholder="Masukkan nama lengkap" required>
+          </div>
+
+          <div class="form-heading password-heading">
+            <label for="regRole">Daftar sebagai</label>
+          </div>
+          <div class="input-wrap select-wrap">
+            <select id="regRole" name="userRole" required>
+              <option value="mahasiswa">Mahasiswa</option>
+              <option value="dosen">Dosen</option>
+            </select>
+          </div>
+
+          <div class="form-heading password-heading">
+            <label for="regUsername">NIM / Email</label>
+          </div>
+          <div class="input-wrap">
+            <input id="regUsername" name="username" type="text" placeholder="Masukkan NIM atau Email" required>
+          </div>
+
+          <div class="form-heading password-heading">
+            <label for="regPassword">Password</label>
+          </div>
+          <div class="input-wrap">
+            <input id="regPassword" name="password" type="password" placeholder="Buat password (minimal 4 karakter)" required>
+          </div>
+
+          <button class="login-button" type="submit">
+            <span>Daftar</span>
+          </button>
+        </form>
+
+        <p class="register-prompt">
+          Sudah punya akun? <a href="../index.html">Masuk di sini</a>
+        </p>
+        <p class="message" id="regMessage" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+  </main>
+
+  <script src="../js/auth.js"></script>
+</body>
+</html>
