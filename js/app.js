@@ -247,8 +247,26 @@ const applyLanguage = (lang) => {
 document.addEventListener("DOMContentLoaded", () => {
     const loginForm = document.getElementById("loginForm");
     if (loginForm) {
+        const passwordField = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+        const message = document.getElementById("message");
+
+        if (togglePassword && passwordField) {
+            togglePassword.addEventListener("click", () => {
+                const show = passwordField.type === "password";
+                passwordField.type = show ? "text" : "password";
+                togglePassword.setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+            });
+        }
+
         loginForm.addEventListener("submit", (e) => {
             e.preventDefault();
+            const username = document.getElementById("username");
+            if (!username.value.trim() || !passwordField.value) {
+                if (message) message.textContent = "Silakan isi NIM/Email dan password terlebih dahulu.";
+                return;
+            }
+            if (message) message.textContent = "";
             const roleSelect = document.getElementById("userRole");
             const role = roleSelect ? roleSelect.value : "student";
             const userInput = document.getElementById("username");
