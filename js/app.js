@@ -121,6 +121,22 @@ const translations = {
     }
 };
 
+const USERS_DB_KEY = "reinsa_mock_users_db";
+const SESSION_KEY = "reinsa_current_user";
+
+function getUsersDB() {
+    try {
+        const raw = localStorage.getItem(USERS_DB_KEY);
+        return raw ? JSON.parse(raw) : [];
+    } catch (err) {
+        return [];
+    }
+}
+
+function saveUsersDB(users) {
+    localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
+}
+
 const applyLanguage = (lang) => {
     const t = translations[lang] || translations.en;
     sessionStorage.setItem("portalLang", lang);
@@ -261,35 +277,94 @@ document.addEventListener("DOMContentLoaded", () => {
 
         loginForm.addEventListener("submit", (e) => {
             e.preventDefault();
-            const username = document.getElementById("username");
-            if (!username.value.trim() || !passwordField.value) {
+            const usernameInput = document.getElementById("username");
+            const roleSelect = document.getElementById("userRole");
+
+            const username = usernameInput ? usernameInput.value.trim().toLowerCase() : "";
+            const password = passwordField ? passwordField.value : "";
+            const role = roleSelect ? roleSelect.value : "mahasiswa";
+
+            if (!username || !password) {
                 if (message) message.textContent = "Silakan isi NIM/Email dan password terlebih dahulu.";
                 return;
             }
-            if (message) message.textContent = "";
-            const roleSelect = document.getElementById("userRole");
-            const role = roleSelect ? roleSelect.value : "student";
-            const userInput = document.getElementById("username");
-            const user = (userInput && userInput.value.trim()) ? userInput.value.trim() : "Student";
 
-            sessionStorage.setItem("portalUser", user);
-            sessionStorage.setItem("portalRole", role);
-            window.location.href = "pages/dashboard.html";
+            const users = getUsersDB();
+            const matchedUser = users.find(
+                (u) => u.username === username && u.role === role
+            );
+
+            if (!matchedUser) {
+                if (message) {
+                    message.innerHTML =
+                        'Akun belum terdaftar. Silakan <a href="pages/register.html">daftar (Register)</a> terlebih dahulu.';
+                }
+                return;
+            }
+
+            if (matchedUser.password !== password) {
+                if (message) message.textContent = "Password salah. Silakan coba lagi.";
+                return;
+            }
+
+            const activeUser = {
+                fullName: matchedUser.fullName,
+                role: matchedUser.role,
+                username: matchedUser.username
+            };
+
+            localStorage.setItem(SESSION_KEY, JSON.stringify(activeUser));
+            sessionStorage.setItem("portalUser", activeUser.fullName);
+            sessionStorage.setItem("portalRole", activeUser.role);
+
+            if (message) message.textContent = "Login berhasil! Mengalihkan ke dashboard...";
+            setTimeout(() => {
+                window.location.href = "pages/dashboard.html";
+            }, 600);
         });
     }
 
     const registerForm = document.getElementById("registerForm");
     if (registerForm) {
+        const regMessage = document.getElementById("regMessage");
+
         registerForm.addEventListener("submit", (e) => {
             e.preventDefault();
-            const nameInput = document.getElementById("regName");
+            const nameInput = document.getElementById("regFullName") || document.getElementById("regName");
+            const usernameInput = document.getElementById("regUsername");
+            const passwordInput = document.getElementById("regPassword");
             const roleSelect = document.getElementById("regRole");
-            const name = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "New User";
-            const role = roleSelect ? roleSelect.value : "student";
 
-            sessionStorage.setItem("portalUser", name);
-            sessionStorage.setItem("portalRole", role);
-            window.location.href = "index.html";
+            const fullName = nameInput ? nameInput.value.trim() : "";
+            const username = usernameInput ? usernameInput.value.trim().toLowerCase() : "";
+            const password = passwordInput ? passwordInput.value : "";
+            const role = roleSelect ? roleSelect.value : "mahasiswa";
+
+            if (!fullName || !username || !password) {
+                if (regMessage) regMessage.textContent = "Silakan lengkapi nama, NIM/Email, dan password.";
+                return;
+            }
+
+            if (password.length < 4) {
+                if (regMessage) regMessage.textContent = "Password minimal 4 karakter.";
+                return;
+            }
+
+            const users = getUsersDB();
+            const exists = users.some((u) => u.username === username && u.role === role);
+            if (exists) {
+                if (regMessage) regMessage.textContent = "Akun sudah terdaftar. Silakan login.";
+                return;
+            }
+
+            users.push({ fullName, username, password, role });
+            saveUsersDB(users);
+
+            if (regMessage) regMessage.textContent = "Registrasi berhasil! Silakan login...";
+            const prefix = window.location.pathname.includes("/pages/") ? "../" : "";
+            setTimeout(() => {
+                window.location.href = `${prefix}index.html`;
+            }, 800);
         });
     }
 
