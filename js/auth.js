@@ -2,7 +2,6 @@
   const DB_KEY = "reinsa_mock_users_db";
   const SESSION_KEY = "reinsa_current_user";
 
-  // دالة لقراءة قاعدة البيانات الوهمية من localStorage
   function getUsersDB() {
     try {
       const raw = localStorage.getItem(DB_KEY);
@@ -12,12 +11,10 @@
     }
   }
 
-  // دالة لحفظ قاعدة البيانات الوهمية
   function saveUsersDB(users) {
     localStorage.setItem(DB_KEY, JSON.stringify(users));
   }
 
-  // التعامل مع صفحة Register
   const registerForm = document.getElementById("registerForm");
   if (registerForm) {
     const regMessage = document.getElementById("regMessage");
@@ -67,7 +64,6 @@
     });
   }
 
-  // التعامل مع صفحة Login (في index.html)
   const loginForm = document.getElementById("loginForm");
   if (loginForm) {
     const messageEl = document.getElementById("message");
@@ -86,7 +82,6 @@
 
       const users = getUsersDB();
 
-      // لو مفيش أي حساب مسجل أصلاً أو الحساب مش موجود
       const matchedUser = users.find(
         (u) => u.username === username && u.role === role
       );
@@ -118,7 +113,6 @@
     });
   }
 
-  // زر إظهار/إخفاء الباسورد لو موجود
   const togglePasswordBtn = document.getElementById("togglePassword");
   const passwordInput = document.getElementById("password");
   if (togglePasswordBtn && passwordInput) {
